@@ -1,0 +1,80 @@
+# -*- mode: python ; coding: utf-8 -*-
+"""Spec PyInstaller per l'eseguibile di SlatGen (GUI Streamlit).
+
+Crea un unico eseguibile con dentro Python, le dipendenze e l'app.
+Uso, dalla radice del progetto:
+
+    pyinstaller --clean --noconfirm packaging/SlatGen.spec
+
+L'eseguibile esce in ``dist/`` (``SlatGen.exe`` su Windows, ``SlatGen``
+altrove). Va compilato sullo stesso sistema operativo in cui girerà
+(PyInstaller non fa cross-compilazione): ci pensa il workflow GitHub Actions.
+"""
+import os
+import sys
+
+from PyInstaller.utils.hooks import collect_all, collect_submodules, copy_metadata
+
+ROOT = os.path.abspath(os.path.join(SPECPATH, ".."))
+# Serve a collect_submodules per trovare il package locale `slatgen`.
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+# App e dati dell'app dentro il bundle.
+datas = [
+    (os.path.join(ROOT, "app.py"), "."),
+    (os.path.join(ROOT, "slatgen"), "slatgen"),
+]
+binaries = []
+# I moduli di slatgen sono eseguiti dinamicamente da Streamlit: vanno inclusi
+# come hidden import (così PyInstaller ne analizza anche le dipendenze).
+hiddenimports = list(collect_submodules("slatgen"))
+
+# Streamlit carica dinamicamente molti moduli e legge i file statici.
+streamlit_datas, streamlit_binaries, streamlit_hidden = collect_all("streamlit")
+datas += streamlit_datas
+binaries += streamlit_binaries
+hiddenimports += streamlit_hidden
+
+# Streamlit e alcune dipendenze leggono i propri metadati a runtime.
+for _pkg in ("streamlit", "altair", "pandas", "pyarrow", "numpy", "pillow",
+             "matplotlib", "ezdxf", "shapely", "tornado"):
+    try:
+        datas += copy_metadata(_pkg)
+    except Exception:
+        pass
+
+a = Analysis(
+    [os.path.join(ROOT, "packaging", "run_app.py")],
+    pathex=[ROOT],
+    binaries=binaries,
+    datas=datas,
+    hiddenimports=hiddenimports,
+    hookspath=[],
+    hooksconfig={},
+    runtime_hooks=[],
+    excludes=[],
+    noarchive=False,
+)
+pyz = PYZ(a.pure)
+
+exe = EXE(
+    pyz,
+    a.scripts,
+    a.binaries,
+    a.datas,
+    [],
+    name="SlatGen",
+    debug=False,
+    bootloader_ignore_signals=False,
+    strip=False,
+    upx=False,
+    upx_exclude=[],
+    runtime_tmpdir=None,
+    console=True,
+    disable_windowed_traceback=False,
+    argv_emulation=False,
+    target_arch=None,
+    codesign_identity=None,
+    entitlements_file=None,
+)

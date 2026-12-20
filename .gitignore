@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+*.egg-info/
+.DS_Store
+
+# file generati dall'app (prefisso di output di default)
+rilievo*
+out/

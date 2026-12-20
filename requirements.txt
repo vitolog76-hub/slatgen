@@ -1,0 +1,6 @@
+numpy
+pillow
+matplotlib
+ezdxf
+shapely
+streamlit
