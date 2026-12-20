@@ -46,9 +46,9 @@ Il repository include un workflow GitHub Actions
 ([.github/workflows/build.yml](.github/workflows/build.yml)) che, a ogni tag
 `v*` (es. `v1.0.0`), compila con PyInstaller:
 
-- `SlatGen.exe` per Windows
-- `SlatGen` per Linux
-- `SlatGen` per macOS
+- `SlatGen-windows.exe` per Windows
+- `SlatGen-linux` per Linux
+- `SlatGen-macos` per macOS
 
 Gli eseguibili finiscono tra gli **Artifacts** della run di Actions e, se il
 trigger è un tag, come **asset della Release**. Si può lanciare a mano dalla

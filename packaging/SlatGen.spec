@@ -6,9 +6,10 @@ Uso, dalla radice del progetto:
 
     pyinstaller --clean --noconfirm packaging/SlatGen.spec
 
-L'eseguibile esce in ``dist/`` (``SlatGen.exe`` su Windows, ``SlatGen``
-altrove). Va compilato sullo stesso sistema operativo in cui girerà
-(PyInstaller non fa cross-compilazione): ci pensa il workflow GitHub Actions.
+L'eseguibile esce in ``dist/`` con nome per sistema (``SlatGen-windows.exe``,
+``SlatGen-macos``, ``SlatGen-linux``). Va compilato sullo stesso sistema
+operativo in cui girerà (PyInstaller non fa cross-compilazione): ci pensa il
+workflow GitHub Actions.
 """
 import os
 import sys
@@ -44,6 +45,12 @@ for _pkg in ("streamlit", "altair", "pandas", "pyarrow", "numpy", "pillow",
     except Exception:
         pass
 
+# Nome distinto per sistema: i tre eseguibili convivono nella stessa release.
+EXE_NAME = {
+    "win32": "SlatGen-windows",
+    "darwin": "SlatGen-macos",
+}.get(sys.platform, "SlatGen-linux")
+
 a = Analysis(
     [os.path.join(ROOT, "packaging", "run_app.py")],
     pathex=[ROOT],
@@ -64,7 +71,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name="SlatGen",
+    name=EXE_NAME,
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
