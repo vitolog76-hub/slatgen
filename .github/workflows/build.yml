@@ -37,6 +37,13 @@ jobs:
       - name: Compila eseguibile
         run: pyinstaller --clean --noconfirm packaging/SlatGen.spec
 
+      - name: Pacchetto macOS (.app in zip)
+        if: runner.os == 'macOS'
+        run: |
+          rm -f dist/SlatGen-macos
+          ditto -c -k --keepParent dist/SlatGen.app dist/SlatGen-macos.zip
+          rm -rf dist/SlatGen.app
+
       - name: Carica artefatto
         uses: actions/upload-artifact@v4
         with:

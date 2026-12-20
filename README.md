@@ -48,7 +48,7 @@ Il repository include un workflow GitHub Actions
 
 - `SlatGen-windows.exe` per Windows
 - `SlatGen-linux` per Linux
-- `SlatGen-macos` per macOS
+- `SlatGen-macos.zip` per macOS (contiene `SlatGen.app`)
 
 Gli eseguibili finiscono tra gli **Artifacts** della run di Actions e, se il
 trigger è un tag, come **asset della Release**. Si può lanciare a mano dalla
@@ -110,6 +110,14 @@ Parametri principali (`python -m slatgen --help` per l'elenco completo):
   supporta più pannelli, rotazione 180° e specchiatura.
 - La dima a tacche e le sponde a pettine hanno i denti mai più alti dello
   spessore minimo al retro (`minz`).
+- **macOS** (eseguibile non firmato): scompatta `SlatGen-macos.zip` e apri
+  `SlatGen.app`. Se compare l'avviso *"impossibile aprire perché lo
+  sviluppatore non può essere verificato"*: clic destro sull'app → **Apri**
+  (oppure *Impostazioni di Sistema → Privacy e sicurezza → Apri comunque*).
+- **Windows** (eseguibile non firmato): se compare SmartScreen →
+  *Ulteriori informazioni → Esegui comunque*.
+- L'eseguibile avvia la GUI su una porta libera a partire da 8501
+  (`http://localhost:8501`, poi 8502, …) e apre il browser da solo.
 
 ## Struttura
 

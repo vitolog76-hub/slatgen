@@ -78,10 +78,25 @@ exe = EXE(
     upx=False,
     upx_exclude=[],
     runtime_tmpdir=None,
-    console=True,
+    console=sys.platform != "darwin",
     disable_windowed_traceback=False,
     argv_emulation=False,
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
 )
+
+# Su macOS si impacchetta un bundle .app: si apre con doppio clic dal Finder
+# (un eseguibile Unix nudo in quarantena non è apribile).
+if sys.platform == "darwin":
+    app = BUNDLE(
+        exe,
+        name="SlatGen.app",
+        icon=None,
+        bundle_identifier="com.vitolog76.slatgen",
+        info_plist={
+            "CFBundleName": "SlatGen",
+            "CFBundleDisplayName": "SlatGen",
+            "NSHighResolutionCapable": True,
+        },
+    )
