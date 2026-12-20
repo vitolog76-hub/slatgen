@@ -110,10 +110,13 @@ Parametri principali (`python -m slatgen --help` per l'elenco completo):
   supporta più pannelli, rotazione 180° e specchiatura.
 - La dima a tacche e le sponde a pettine hanno i denti mai più alti dello
   spessore minimo al retro (`minz`).
-- **macOS** (eseguibile non firmato): scompatta `SlatGen-macos.zip` e apri
-  `SlatGen.app`. Se compare l'avviso *"impossibile aprire perché lo
-  sviluppatore non può essere verificato"*: clic destro sull'app → **Apri**
-  (oppure *Impostazioni di Sistema → Privacy e sicurezza → Apri comunque*).
+- **macOS** (app non firmata): scompatta `SlatGen-macos.zip` e apri
+  `SlatGen.app`. Se compare *"Apple non è in grado di verificare che SlatGen
+  non contenga malware"*: clicca **Fine**, poi **Impostazioni di Sistema →
+  Privacy e sicurezza** → scorri fino a *"L'uso di SlatGen è stato bloccato"*
+  → **Apri comunque** (su macOS 14 o precedenti: clic destro sull'app → **Apri**).
+  In alternativa, da Terminale, una volta sola:
+  `xattr -dr com.apple.quarantine /percorso/SlatGen.app`.
 - **Windows** (eseguibile non firmato): se compare SmartScreen →
   *Ulteriori informazioni → Esegui comunque*.
 - L'eseguibile avvia la GUI su una porta libera a partire da 8501
